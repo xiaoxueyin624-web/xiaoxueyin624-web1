@@ -1,0 +1,12 @@
+{
+  "provenance": "Values transcribed from the manuscript; NOT an original run configuration",
+  "scope": "Core reference functions; no training optimizer or original experiment outputs",
+  "release": {"eta": 0.000001, "rho": 0.05, "signature_mass_threshold": 1e-12},
+  "reference_selection": {"fixed_pool_size": 60, "selected_references": 3, "distance": "Euclidean distance between globally mass-normalized releases", "exact_tie_break": "lexicographic pseudonymous ID"},
+  "architecture": {"encoder_time_embedding": 8, "encoder_cell_embeddings": 16, "encoder_mlp": [41, 64, 64], "gat_layer_1_heads": 2, "gat_layer_1_width_per_head": 32, "gat_layer_1_combine": "ELU per head then concatenate", "gat_layer_2_heads": 2, "gat_layer_2_width_per_head": 64, "gat_layer_2_combine": "average then ELU", "gat_projection_bias": false, "dropout": 0, "leaky_relu_slope": 0.2, "decoder_time_embedding": 8, "decoder_source_embedding": 16, "decoder_mlp": [88, 64]},
+  "loss": {"teacher": "target release only", "context_weights": "target released row mass normalized within the selected subset", "geographic_coefficient": 0.1},
+  "postprocessing": {"probability_row_sum_tolerance": 0.000001, "rerank_top_k": 5, "probability_weight": 0.7, "proximity_weight": 0.3, "distance_scale_m": 1000, "exact_tie_break": "smaller cell index"},
+  "training_described_but_not_implemented": {"epochs": 80, "batch": "full", "optimizer": "AdamW", "learning_rate": 0.005, "betas": [0.9, 0.999], "optimizer_epsilon": 1e-8, "weight_decay": 0, "gradient_norm_clip": 1, "diagnostic_context_fraction": 0.2, "diagnostic_use": "log only; no early stopping or checkpoint selection"},
+  "t_drive_described_but_not_reproduced": {"time_slots": 24, "spatial_grid": [8, 8], "arithmetic": "CPU float32 for the network; double precision for the gate and ranking"},
+  "reference_only_choices": {"haversine_earth_radius_m": 6371000, "hash_serialization": "caller must supply; original bytes not specified", "demo_initialization": "new random untrained weights; not the original initializer"}
+}
